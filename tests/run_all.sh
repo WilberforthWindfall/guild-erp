@@ -28,6 +28,7 @@ lauf sim26 "$G"
 lauf sim27 "$G" "$SV"
 lauf sim28 "$G" "$SV"
 lauf sim29 "$G" "$SV"
+lauf sim30 "$G"
 lauf sim20 "$G" "$SV" Herr
 lauf sim20 "$G" "$SV" Barlor
 echo "--- veraltet (Testannahmen passen nicht mehr zu den Testdaten, nur zur Info):"

@@ -3,6 +3,8 @@ dofile((arg[0]:gsub("sim9%.lua$", "")) .. "stubs.lua")
 GetItemInfo = nil
 C_Item = { GetItemIconByID = function(id) return "icon" .. id end }
 dofile(arg[2])
+-- ab 1.7.1 ist die AH-Suche im Standard aus; diese Sim prueft die Suche, also einschalten
+GuildERPData.settings = GuildERPData.settings or {}; GuildERPData.settings.optionen = GuildERPData.settings.optionen or {}; GuildERPData.settings.optionen.ah = "auto"
 PLAYER = { name = "Barlor", realm = "Classic Beta PvE", faction = "Alliance", class = "PALADIN", zone = "Eisenschmiede" }
 local fach = {}
 for id, n in pairs(GuildERPData.characters["Classic Beta PvE-Barlor"].bags) do table.insert(fach, { id, n }) end

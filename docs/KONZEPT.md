@@ -12,6 +12,7 @@ Stand 17.10. (Nutzer): „Funktional bin ich hoch zufrieden. Jetzt gehts um den 
 - KEIN „Herstellen“-Knopf. Ausnahmen vom Nur-Lesen: (1) Knopf „Im Berufefenster öffnen“ (öffnet, wählt Rezept, trägt Anzahl ein; Herstellen klickt der Spieler). (2) Guild-Found: fremden Handel automatisch schließen + einmal freundlich flüstern – nur bei gesetztem Haken.
 - Bestellungen und Planaufträge sind nur VERMERKE; Übergeben (Handel/Post/Gildenbank/Verzaubern im Handel) macht jeder selbst.
 - Auktionshaus: nur SUCHEN und LESEN (Preise), nie kaufen/bieten/einstellen. Seit 1.4 werden gelesene Preise geteilt (Entscheidung des Nutzers, 5.11.2026): nur mit Guild-ERP-Spielern, gleiche Fraktion, abschaltbar.
+- Leiser Standard (Entscheidung des Nutzers, 28.11.2026, ab 1.7.1): AH-Suche im Standard „Nie“ (die meisten in der Gilde nutzen Auctioneer o. Ä.), einschaltbar über die Option „Preise im Auktionshaus holen“. Chat-Meldungen im Standard aus, nur die Versionsmeldung beim Start kommt immer; Option „Meldungen im Chat“ schaltet sie ein. Antworten auf eigene Klicks und Befehle bleiben. Automatische Meldungen laufen über O.Chat, nicht über Melden.
 - GRUNDREGEL Stornieren: Guild ERP storniert nie etwas bei anderen; es sagt Bescheid, jeder entscheidet selbst.
 - FRAKTIONEN: Allianz-Charaktere lesen/sehen nur Allianz-Daten, Horde nur Horde (1.2.1).
 - GUILD-FOUND: Haken in den Optionen (Standard aus). Guild ERP nur innerhalb der Gilde; Handel von Nicht-Gildenmitgliedern automatisch ablehnen mit freundlicher Antwort; Post: fremde Post markieren + „Zurücksenden“ nur auf Klick, Warnung beim Schreiben an Nicht-Gilde (Blizzard-Senden-Knopf bleibt unberührt) (1.3).
@@ -40,6 +41,11 @@ Stand 17.10. (Nutzer): „Funktional bin ich hoch zufrieden. Jetzt gehts um den 
 - NAMEN: Pflicht-Vor- und Nachnamen, eindeutig nur die Kombination; UnitName = Vorname, CHAT_MSG_ADDON-Absender = voller Name; eigene Add-on-Nachrichten kommen als Echo zurück. Offen: ob Flüstern an GetUnitName("NPC", true) im Spiel ankommt (Guild-Found-Antwort).
 - Spielschrift kennt keine Symbole wie ◆ ✓ → Texturen. „ScrollFrameTemplate“ statt alter Scrollleiste. Deckende Hintergründe gegen durchscheinende Namensplaketten.
 - Verlinkte Berufefenster anderer Spieler dürfen nicht als eigene gelesen werden (Kat.FremdesFenster, GetProfessions-Abgleich).
+
+## Version 1.7.1 (Beta) – 28.11.2026 (Spieltest steht aus)
+- O.STANDARD: chat = false, ah = "nie". O.Chat zeigt auch bei hinweis = "chat".
+- Über O.Chat statt Melden: Rezepte/Zutaten/Lehrer/Händler gemerkt, Beute-Rezept gefunden, Beruf entfernt, Guild-Found-Handel abgelehnt, „Bestellung wartet“ beim Einloggen.
+- sim30 (Standardwerte); sim9 und sim27 setzen ah = "auto" ausdrücklich.
 
 ## Version 1.3 (Beta) – 18.10.2026 (Spieltest steht aus)
 - Option settings.optionen.gilde (Haken „Guild-Found“). O.GildeModus(), O.Wir() („Gilde“/„Gruppe“).

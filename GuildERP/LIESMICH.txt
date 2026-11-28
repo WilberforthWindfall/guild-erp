@@ -1,4 +1,4 @@
-Guild ERP 1.7.0 (Beta)
+Guild ERP 1.7.1 (Beta)
 =====================
 
 Was macht das Add-on?
@@ -243,3 +243,8 @@ Neu in 1.7.0: Warenfluss für Bestellungen
 - Post: Beim Absenden an den Besteller wird ebenso gebucht, mit Meldung und "Rückgängig". Der Besteller bestätigt wie bisher mit "erhalten".
 - Der Lieferweg "In die Gildenbank" entfällt. Bei alten Bestellungen bleibt er sichtbar.
 - Alle in der Gruppe brauchen 1.7.0, sonst sehen ältere Versionen Zusagen mit Teillieferung nicht.
+
+Neu in 1.7.1: Leiser im Standard
+- Auktionshaus: Guild ERP sucht im Standard keine Preise mehr (Option "Preise im Auktionshaus holen" steht auf "Nie"), weil die meisten von euch schon Auctioneer oder ein ähnliches Add-on nutzen. Wer es will, stellt in /gerp optionen "Automatisch beim Öffnen" oder "Nur auf Knopfdruck" ein. Geteilte Preise von Mitspielern kommen weiterhin an.
+- Chat: Im Standard schreibt Guild ERP nur noch beim Start die Versionsmeldung in den Chat. Meldungen wie "Rezepte gemerkt", "Zutaten zum Kaufen gemerkt", "Bestellung wartet" oder Guild-Found-Handel erscheinen erst, wenn du in den Optionen "Meldungen im Chat" einschaltest. Antworten auf deine eigenen Klicks und Befehle (/gerp info usw.) kommen wie bisher. Hast du "Neues anzeigen: Nur im Chat" gewählt, kommen die Hinweise auch weiterhin im Chat.
+- Wer die Optionen schon einmal selbst umgestellt hat, behält seine Einstellung.

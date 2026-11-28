@@ -1,4 +1,4 @@
--- Guild ERP 1.7.0 (Beta)
+-- Guild ERP 1.7.1 (Beta)
 -- Werkstatt: links das Rezeptbuch (Handwerk waehlen, suchen), rechts der Herstellauftrag mit
 -- mehrstufiger Stueckliste und Ampel, ob alles da ist.
 -- Liest ausschliesslich ueber die normale Add-on-Schnittstelle (nur lesend) und speichert
@@ -26,7 +26,7 @@
 local ADDON_TITEL = "|cffd4af37Guild ERP|r"
 local frame = CreateFrame("Frame")
 local K = {} -- Konstanten (spart Platz fuer lokale Namen)
-K.VERSION = "1.7.0"
+K.VERSION = "1.7.1"
 K.ICON_UNBEKANNT = "Interface\\Icons\\INV_Misc_QuestionMark"
 K.ICON_TITEL = "Interface\\Icons\\Trade_BlackSmithing"
 K.ICON_REZEPT = "Interface\\Icons\\INV_Scroll_03"
@@ -854,7 +854,7 @@ local function RezepteSpaeterLesen()
             local merk = (s or "?") .. ":" .. beruf .. ":" .. anzahl
             if not schon[merk] then
                 schon[merk] = true
-                Melden(beruf .. ": " .. anzahl .. (anzahl == 1 and " Rezept" or " Rezepte") .. " mit Zutaten gemerkt.")
+                O.Chat(beruf .. ": " .. anzahl .. (anzahl == 1 and " Rezept" or " Rezepte") .. " mit Zutaten gemerkt.")
             end
             if FensterAktualisieren then
                 FensterAktualisieren()
@@ -904,7 +904,7 @@ local function HaendlerLesen()
         end
     end
     if anzahl > 0 then
-        Melden(haendler .. ": " .. anzahl .. (anzahl == 1 and " Zutat" or " Zutaten") .. " zum Kaufen gemerkt.")
+        O.Chat(haendler .. ": " .. anzahl .. (anzahl == 1 and " Zutat" or " Zutaten") .. " zum Kaufen gemerkt.")
     end
 end
 
@@ -1293,7 +1293,7 @@ function Kat.LehrerLesen()
         end
     end
     if neu > 0 then
-        Melden(lehrer .. ": " .. neu .. (neu == 1 and " Rezept" or " Rezepte") .. " zum Lernen gemerkt.")
+        O.Chat(lehrer .. ": " .. neu .. (neu == 1 and " Rezept" or " Rezepte") .. " zum Lernen gemerkt.")
     end
 end
 
@@ -1328,7 +1328,7 @@ function Kat.HaendlerRezepteLesen()
         end
     end
     if neu > 0 then
-        Melden(haendler .. ": " .. neu .. (neu == 1 and " Rezept" or " Rezepte") .. " zum Kaufen gemerkt.")
+        O.Chat(haendler .. ": " .. neu .. (neu == 1 and " Rezept" or " Rezepte") .. " zum Kaufen gemerkt.")
     end
 end
 
@@ -1368,7 +1368,7 @@ function Kat.BeuteLesen()
                 -- Beute gibt es fuer beide Seiten: darum ohne Fraktion
                 if Kat.QuelleMerken(rezept, { art = "Beute", wer = wer, zone = zone, x = x, y = y,
                     skill = wert, beruf = beruf }) then
-                    Melden("Rezept gefunden: " .. name .. " von " .. tostring(wer) .. ", gemerkt.")
+                    O.Chat("Rezept gefunden: " .. name .. " von " .. tostring(wer) .. ", gemerkt.")
                 end
             end
         end
@@ -8466,7 +8466,7 @@ function O.HandelPruefen()
         Melden("Guild-Found: " .. (name or "Jemand") .. " ist nicht in deiner Gilde. Bitte den Handel selbst ablehnen.")
         return
     end
-    Melden("Guild-Found: Handel mit " .. (name or "?") .. " abgelehnt (nicht in deiner Gilde).")
+    O.Chat("Guild-Found: Handel mit " .. (name or "?") .. " abgelehnt (nicht in deiner Gilde).")
     -- hoechstens eine Antwort pro Spieler und 5 Minuten, nie im Kampf
     local schluessel = name or "?"
     if name and time() - (O.gilde.geantwortet[schluessel] or 0) > 300 and not (InCombatLockdown and InCombatLockdown()) then
@@ -9355,7 +9355,7 @@ function Kat.Aufraeumen()
             if Kat.IstHaupt(beruf, pid) and not (pid and meine.linien[pid]) then
                 c.recipes[beruf] = nil
                 d.diagnostics.aufgeraeumt = beruf .. " bei " .. (c.name or "?") .. " " .. date("%Y-%m-%d %H:%M")
-                Melden(beruf .. " bei " .. (c.name or "?") .. " entfernt – den Beruf hat dieser Charakter nicht gelernt.")
+                O.Chat(beruf .. " bei " .. (c.name or "?") .. " entfernt – den Beruf hat dieser Charakter nicht gelernt.")
             end
         end
     end
@@ -10174,7 +10174,7 @@ end
 -- ---------------------------------------------------------------------------
 -- Optionen und Minimap-Knopf (Version 1.1)
 -- ---------------------------------------------------------------------------
-O.STANDARD = { gilde = false, look = "erp", hinweis = "knopf", ton = true, chat = true, minimap = true, ah = "auto", groesse = 100, winkel = 200, ungelernt = false, teilen = true }
+O.STANDARD = { gilde = false, look = "erp", hinweis = "knopf", ton = true, chat = false, minimap = true, ah = "nie", groesse = 100, winkel = 200, ungelernt = false, teilen = true }
 
 function O.Wert(name)
     local s = Daten().settings
@@ -10192,8 +10192,10 @@ function O.Setzen(name, wert)
     s.optionen[name] = wert
 end
 
+-- ab 1.7.1: Chat-Meldungen standardmaessig aus (Versionsmeldung beim Start kommt immer).
+-- Wer "Neues anzeigen: Nur im Chat" gewaehlt hat, bekommt die Hinweise trotzdem.
 function O.Chat(text)
-    if O.Wert("chat") then
+    if O.Wert("chat") or O.Wert("hinweis") == "chat" then
         Melden(text)
     end
 end
@@ -10460,9 +10462,9 @@ function O.Zeigen()
             { wert = "chat", text = "Nur im Chat" },
         })
         haken(zeile("Ton bei Neuem"), "ton")
-        haken(zeile("Meldungen im Chat"), "chat")
+        haken(zeile("Meldungen im Chat", "Aus: nur die Versionsmeldung beim Start"), "chat")
         haken(zeile("Knopf an der Minimap zeigen", "Ohne Knopf öffnest du Guild ERP mit /gerp"), "minimap")
-        auswahl(zeile("Preise im Auktionshaus holen", "Gesucht wird nur, gekauft wird nie"), "ah", {
+        auswahl(zeile("Preise im Auktionshaus holen", "Standard: nie (z. B. wenn ihr Auctioneer nutzt)"), "ah", {
             { wert = "auto", text = "Automatisch beim Öffnen" },
             { wert = "knopf", text = "Nur auf Knopfdruck" },
             { wert = "nie", text = "Nie" },
@@ -10809,7 +10811,7 @@ function O.Ereignis(event, ...)
             pcall(O.KnopfZeigen)
             local offen = B.OffenFuerMich()
             if offen > 0 then
-                Melden(offen == 1 and "1 Bestellung wartet auf dich (/gerp, Bestellungen)."
+                O.Chat(offen == 1 and "1 Bestellung wartet auf dich (/gerp, Bestellungen)."
                     or (offen .. " Bestellungen warten auf dich (/gerp, Bestellungen)."))
             end
             B.GruppeGeaendert()
